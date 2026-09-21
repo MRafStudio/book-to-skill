@@ -196,6 +196,11 @@
 **Белый список языков молча выбрасывает редкие классы блоков:** в справке ККТ10 так ушли 10 рабочих обработчиков скриптов и 6 блоков `plaintext`. Правило: сверяй гистограмму классов `<pre>` в источнике с числом блоков в разборе.
 
 
+- **Незакавыченная дата в `metadata.hermes` ломает загрузку скилла.** `created: 2026-09-21` YAML
+  разбирает как дату, и `skill_view` падает на сериализации («Object of type date is not JSON
+  serializable»). Пиши `created: "2026-09-21"` (или с временем) и проверяй типы: скрипт-контроль
+  `type(yaml.safe_load(frontmatter)['metadata']['hermes']['created']) is str`. Поймано на 8 из 14 скиллов АТОЛ.
+
 ## Карта XSD-схем (скилл `xml-schemes-index`)
 
 Набор `XML-Schemes-2026` (258 схем вне `Delivery`) разобран в скилл-карту
@@ -215,14 +220,18 @@
 
 Справка драйвера ККТ 10 (АТОЛ, одна html-страница 6.5 МБ) разобрана своим экстрактором
 (`RK7-Kiosk/tools/extract_atol_docs.py`, `lxml` + белый список языков) в 34 главы: 944 блока кода
-(C# 259, Python 259, Java 259, Android 24, JSON 143), 296 таблиц. Разбор лежит в
-`RK7-Kiosk/docs/reference/atol-kkt10/` (коммиты `1cb622d`, `7ae2677`).
+(C# / Python / Java / Android / JSON / примеры скриптов), 296 таблиц. Разбор лежит в
+`RK7-Kiosk/docs/reference/atol-kkt10/`; покрытие источник -> скиллы - в `КАРТА-ПОКРЫТИЯ.md` рядом с
+разбором (34 главы, 34 покрыты, 14 скиллов). Коммиты разбора: `1cb622d`, `7ae2677`, `4864793`, `2e328ae`.
 
-Из него собраны 8 скиллов: `skills/fiscal-registers/atol/atol-fptr-{connect,receipt,shift,fn,marking,errors,android,json}`
-(580+ КБ, 27+ глав, все с валидатором Hermes 0 предупреждений). Источник, покрытие и счётчики - в `metadata.json`
-каждого скилла; рецепт разбора и грабли - в скилле `docs-to-agent-skill` (`references/html-doc-extraction.md`).
+Скиллы: `skills/fiscal-registers/atol/atol-fptr-{connect,receipt,shift,fn,marking,errors,android,json,kkt-settings,device-info,kkt-tables,misc,nonfiscal,appendix}`.
+Рецепт разбора и грабли - в скилле `docs-to-agent-skill` (`references/html-doc-extraction.md`).
 Версионируются в SCM `RafStudio/hermes-rk7-skills` (метка `OURS` на категории `fiscal-registers`).
 
+**Правило набора: перед сборкой - карта покрытия, после - сверка.** Дырка этого захода: собрал «рабочий
+набор под задачу» и не сверил, что закрыты ВСЕ главы разбора, - шесть крупных глав (в т.ч. «Настройки ККТ»
+на 306 КБ) остались без скиллов. Каждый скилл несёт в `metadata.json` поле `source.chapters`, карта
+строится из этих полей и падает, если хоть одна глава не покрыта.
 
 ## Тесты (регресс)
 
