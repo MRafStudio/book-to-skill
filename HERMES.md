@@ -243,6 +243,19 @@
 вместо «Оплата заказа/чека»); аудит вложений видит только `*.zip` - `ok-unlisted` на внутренних именах
 это подсказка, а не дефект. Полный текст раздела - в архиве.
 
+## Набор скиллов по фискальным регистраторам (категория `fiscal-registers`)
+
+Справка драйвера ККТ 10 (АТОЛ, одна html-страница 6.5 МБ) разобрана своим экстрактором
+(`RK7-Kiosk/tools/extract_atol_docs.py`, `lxml` + белый список языков) в 34 главы: 944 блока кода
+(C# 259, Python 259, Java 259, Android 24, JSON 143), 296 таблиц. Разбор лежит в
+`RK7-Kiosk/docs/reference/atol-kkt10/` (коммиты `1cb622d`, `7ae2677`).
+
+Из него собраны 8 скиллов: `skills/fiscal-registers/atol/atol-fptr-{connect,receipt,shift,fn,marking,errors,android,json}`
+(580+ КБ, 27+ глав, все с валидатором Hermes 0 предупреждений). Источник, покрытие и счётчики - в `metadata.json`
+каждого скилла; рецепт разбора и грабли - в скилле `docs-to-agent-skill` (`references/html-doc-extraction.md`).
+Версионируются в SCM `RafStudio/hermes-rk7-skills` (метка `OURS` на категории `fiscal-registers`).
+
+
 ## Тесты (регресс)
 
 Тесты - файлы в `_fork/tools/tests/` (37 штук, живут в git): **не сжимаются и в архив
