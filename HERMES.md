@@ -213,6 +213,14 @@
 `RK7-Kiosk/docs/reference/atol-kkt10/`; покрытие источник -> скиллы - в `КАРТА-ПОКРЫТИЯ.md` рядом с
 разбором (34 главы, 34 покрыты, 14 скиллов). Коммиты разбора: `1cb622d`, `7ae2677`, `4864793`, `2e328ae`.
 
+**Вложения.** Самодостаточность набора - три архива в `assets/` (правило: каждый архив описан в SKILL.md
+таблицей «вложение - что внутри - зачем»): `atol-fptr-connect/assets/atol-kkt10-libs.zip` (3,7 МБ: обёртки
+`langs/` для C#/.NET Core/Python/Java/C++/COM + `bin/fptr10.dll` + `bin/fptr10_t.exe`),
+`atol-fptr-json/assets/json-scripts.zip` (59 готовых обработчиков `json_<type>.js` и `myscripts_*.js` из
+`examples/json_scripts`), `atol-fptr-marking/assets/json-scripts-marking.zip` (8 скриптов по КМ).
+Библиотеки на машине: `C:\Program Files (x86)\ATOL\Drivers10\KKT\langs\` и `...\KKTinptr10.dll`.
+`libfptr10.aar` для Android в поставке для ПК отсутствует - берётся из отдельного дистрибутива.
+
 Скиллы: `skills/fiscal-registers/atol/atol-fptr-{connect,receipt,shift,fn,marking,errors,android,json,kkt-settings,device-info,kkt-tables,misc,nonfiscal,appendix}`.
 Рецепт разбора и грабли - в скилле `docs-to-agent-skill` (`references/html-doc-extraction.md`).
 Версионируются в SCM `RafStudio/hermes-rk7-skills` (метка `OURS` на категории `fiscal-registers`).
