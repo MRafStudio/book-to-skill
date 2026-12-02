@@ -230,6 +230,36 @@
 на 306 КБ) остались без скиллов. Каждый скилл несёт в `metadata.json` поле `source.chapters`, карта
 строится из этих полей и падает, если хоть одна глава не покрыта.
 
+## Набор скиллов по скриптам r_keeper 7 (категория `rk7-scripts`, 13 скиллов)
+
+Раздел «Скрипты» docs.rkeeper.ru разобран целиком: **73 страницы** дерева (Confluence REST
+`/rest/api/content/<id>/child/page`, карта в `scripts-map.json`, покрытие - `scripts-coverage.json`).
+Итог - 13 скиллов: `rk7-script-intro`, `rk7-pascal-basics`, `rk7-rk7-classes`, `rk7-script-examples`,
+`rk7-script-fastreport`, `rk7-script-mcr`, `rk7-script-print-layouts`, `rk7-script-discounts`,
+`rk7-kkt-ops`, `rk7-script-operations`, `rk7-script-form-ops`, `rk7-script-form-order`,
+`rk7-script-form-refs`. Карта покрытия страница->скилл лежит в самой категории
+(`КАРТА-ПОКРЫТИЯ.md`), метка `OURS` - на категории, поэтому cron каждые 30 минут
+(`scripts/py/skills_sync.py save`) уносит новые скиллы в `hermes-rk7-skills` сам.
+
+**Правила, найденные в этом заходе:**
+
+- **`trafilatura` исчезает вместе с venv профиля.** После пересборки `hermes-agent/venv` её нет,
+  и ядро молча уходит на stdlib-парсер: в текст идёт шапка сайта (3928 символов вместо 1144).
+  Проверка перед сборкой: `python -c "import trafilatura"` тем же интерпретатором; ставить
+  `uv pip install --python <venv-python> trafilatura beautifulsoup4`.
+- **`skills_sync.py` запускать из `D:/NEURO/Hermes/scripts/py/`, а не из клона.** Из `skills-repo/tools/`
+  он копирует сам себя и падает `PermissionError: [WinError 32]`.
+- **`api.py audit-links --apply` перезаписывает `related_skills` по упоминаниям в тексте** и теряет
+  связи, задуманные по смыслу. Для наборов с ручными связями применять нельзя: только отчёт,
+  связи править вручную (список из 13 скиллов задан в `relink.py`).
+- **Каркасная страница Confluence отдаёт содержимое детей.** «Введение» уже содержит «Обзор
+  компонентов» и «Обзор классов RK7»; «Скрипты в формах» - только список подстраниц.
+  Поэтому в карте покрытия каркас числится покрытым, а его материал живёт в другом скилле.
+- **Код в источнике часто нерабочий:** `TDiscount` вместо `TDiscountItem`, `\<>` вместо `<>`,
+  `5:` вместо `5;`, обрезанные строки (`RKCheck.CreateCheckItem(rkrefMenuItems,`), пропущенные
+  `begin/end`. В скиллах такие места помечены «Дефект источника» и приведены рабочими.
+- **`description` длиннее 60 символов** валидатор Hermes выдаёт `WARN description` - держи короче.
+
 ## Тесты (регресс)
 
 Тесты - файлы в `_fork/tools/tests/` (37 штук, живут в git): **не сжимаются и в архив
