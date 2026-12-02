@@ -258,6 +258,12 @@
 - **Код в источнике часто нерабочий:** `TDiscount` вместо `TDiscountItem`, `\<>` вместо `<>`,
   `5:` вместо `5;`, обрезанные строки (`RKCheck.CreateCheckItem(rkrefMenuItems,`), пропущенные
   `begin/end`. В скиллах такие места помечены «Дефект источника» и приведены рабочими.
+- **gk-base (`git.gk-base.ru/r_keeper/r-keeper-skills`): состав - БЕЛЫЙ СПИСОК, а не метка `OURS`.**
+  В эту репу едут только `fiscal-registers`, `rk7xml-interface`, `rk7-scripts` (решение владельца).
+  `OURS` - признак «наш каталог» для SCM-репы, на нём стоят и `hermes-agent`, и `memos-*`, и `localization`;
+  первый прогон без ограничения затащил шесть лишних корней. Список зашит в `ALLOWED`
+  (`scripts/py/gkbase_skills_sync.py`), cron `gkbase-skills-sync-save` - раз в час. Уже опубликованное
+  лишнее владелец велел пока не чистить: скрипт только копирует, никогда не удаляет.
 - **`description` длиннее 60 символов** валидатор Hermes выдаёт `WARN description` - держи короче.
 
 ## Тесты (регресс)
