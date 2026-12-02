@@ -262,8 +262,13 @@
   В эту репу едут только `fiscal-registers`, `rk7xml-interface`, `rk7-scripts` (решение владельца).
   `OURS` - признак «наш каталог» для SCM-репы, на нём стоят и `hermes-agent`, и `memos-*`, и `localization`;
   первый прогон без ограничения затащил шесть лишних корней. Список зашит в `ALLOWED`
-  (`scripts/py/gkbase_skills_sync.py`), cron `gkbase-skills-sync-save` - раз в час. Уже опубликованное
-  лишнее владелец велел пока не чистить: скрипт только копирует, никогда не удаляет.
+  (`scripts/py/gkbase_skills_sync.py`), cron `gkbase-skills-sync-save` - раз в час.
+  Почищено 02.12.2026: из репозитория убраны 8 корней (`autonomous-ai-agents`, `hermes-skills-versioning`,
+  `hermes-token-saving`, `localization`, `productivity`, `software-development`, `xmemos`, `rk7-helpers`)
+  через `git rm -r --cached` - **файлы на диске остались нетронутыми** (профиль 710 файлов, клон тоже цел).
+  В репозитории 764 файла: 511 `rk7xml-interface` + 110 `rk7-scripts` + 138 `fiscal-registers` + README.
+  Ссылки из оставшихся скиллов на удалённые (`pds-cards-protocol`, `r-keeper-redmine`) не битые: эти
+  скиллы живут в профиле Hermes.
 - **`description` длиннее 60 символов** валидатор Hermes выдаёт `WARN description` - держи короче.
 
 ## Тесты (регресс)
