@@ -271,6 +271,31 @@
   скиллы живут в профиле Hermes.
 - **`description` длиннее 60 символов** валидатор Hermes выдаёт `WARN description` - держи короче.
 
+## Набор скиллов по накопительным таблицам SQL (категория `rk7-sql-accum`)
+
+Раздел «Таблицы накопительных данных в SQL» разобран целиком: **87 страниц** (80 таблиц + 7 вложенных
+каркасов), `sql-tables-map.json` и `sql-tables-fetch.json` в корне проекта, карта - `КАРТА-ПОКРЫТИЯ.md`
+в категории. Девять скиллов: `rk7-sql-overview`, `rk7-sql-orders`, `rk7-sql-money`, `rk7-sql-finance`,
+`rk7-sql-staff`, `rk7-sql-cash`, `rk7-sql-marking`, `rk7-sql-pds`, `rk7-sql-service`.
+Метка `OURS` на категории; в gk-base добавлена в `ALLOWED`, в SCM уходит cron-ом.
+
+**Грабли этого раздела (проверены по источнику):**
+
+- **Ключ финансовых таблиц тройной:** `MIDSERVER + REPSRVID + UNI`. Без `REPSRVID` выборка неверна.
+- **`CASHSUMS.SUM` и `NATIONALSUM` - в копейках** (`bigint`), в отличие от `money` в других таблицах.
+  То же у `CASHINOUTDETAILS.ORIGINALSUM`, `FISCALREGISTERS.SALEDSUM`.
+- **`PRINTCHECKS.TOPAYSUM` - не сумма чека:** у оплаченного 0, иначе остаток к доплате. Сумма - `BASICSUM`.
+- **`MCRPAYMENTS`, `CASHSUMS`, `REGPERS`, `INFO`, `VERSION`, `GENERATORS`, `FISCALREGISTERS`,
+  `NEEDCLOSECHECK`, `MESSAGES`, `POSTONLINEDATA` и др. не выгружаются в REP** - отчёт по ним из
+  накопительной базы не построить (полный список 16 таблиц - в `rk7-sql-overview`).
+- **`HARDWAREINFO.HDDSLIST`** - строка `C:\/всего/свободно` (МБ); свободно - ВТОРОЕ число.
+- **`CHECKMARKRESULTS`** через trafilatura обрывается на последних полях - доснять живой страницей
+  (`web_extract`) и убедиться, что хвост (`INST`, `VERSION`, `QUANTITY`) на месте.
+- **Страница `GLOBALSHIFTS` неполная в документации** (описание без таблицы полей) - поля
+  восстановлены по ссылкам из `ORDERS`, `PAYMENTS`, `CASHINOUT`; это помечено в скилле.
+- **`KIND` в `FINANCETRANSACTDETAILS` и `CASHINOUT` не расшифрован** источником - не выдумывать,
+  смотреть фактический справочник на стенде.
+
 ## Тесты (регресс)
 
 Тесты - файлы в `_fork/tools/tests/` (37 штук, живут в git): **не сжимаются и в архив
