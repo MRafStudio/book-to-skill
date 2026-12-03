@@ -192,43 +192,21 @@
 
 ## Карта XSD-схем (скилл `xml-schemes-index`)
 
-Набор `XML-Schemes-2026` (258 схем вне `Delivery`) разобран в скилл-карту
-`skills/rk7xml-interface/xml-schemes-index`: SKILL.md + 4 главы (индекс 128 команд, 702 значения
-перечислений, 63 типа `common.xsd`), `assets/` (схемы распакованными + `xmlschemes.zip`) и
-`scripts/` (пересборка и проверка: `build_chapters.py`, `build_meta.py`, `check_index.py`).
-Итог: блок «Схемы XML» добавлен в 24 скилла (78 связок), аудит вложений категории - `need_guide: []`,
-сирот нет (129 связей), `declared_gaps` пусто.
-
-**Три правила пересборки:** пару `qry`↔`res` искать без учёта регистра (`resFarCardsAnyInfoXml.xsd`
-против `qryFarCardsAnyInfoXML.xsd` - иначе команда «без схемы ответа»); назначение схемы брать из
-аннотации `RK7Query`, а не из первой `documentation` (`qryPayOrder.xsd` иначе даёт «Наценка в чаевые»
-вместо «Оплата заказа/чека»); аудит вложений видит только `*.zip` - `ok-unlisted` на внутренних именах
-это подсказка, а не дефект. Полный текст раздела - в архиве.
+Набор `XML-Schemes-2026` (258 схем) разобран в скилл-карту `skills/rk7xml-interface/xml-schemes-index`:
+SKILL.md + 4 главы, `assets/` (схемы + zip) и `scripts/` (пересборка и проверка). Блок «Схемы XML»
+добавлен в 24 скилла. Правила пересборки (регистр пары qry/res, назначение из аннотации `RK7Query`,
+аудит видит только `*.zip`) и полный разбор - в `ЖУРНАЛ-АРХИВ.md`, раздел «Карта XSD-схем».
 
 ## Набор скиллов по фискальным регистраторам (категория `fiscal-registers`)
 
 Справка драйвера ККТ 10 (АТОЛ, одна html-страница 6.5 МБ) разобрана своим экстрактором
-(`RK7-Kiosk/tools/extract_atol_docs.py`, `lxml` + белый список языков) в 34 главы: 944 блока кода
-(C# / Python / Java / Android / JSON / примеры скриптов), 296 таблиц. Разбор лежит в
-`RK7-Kiosk/docs/reference/atol-kkt10/`; покрытие источник -> скиллы - в `КАРТА-ПОКРЫТИЯ.md` рядом с
-разбором (34 главы, 34 покрыты, 14 скиллов). Коммиты разбора: `1cb622d`, `7ae2677`, `4864793`, `2e328ae`.
+(`RK7-Kiosk/tools/extract_atol_docs.py`) в 34 главы: 944 блока кода, 296 таблиц. 14 скиллов
+`atol-fptr-*`. Покрытие 34/34 - в `КАРТА-ПОКРЫТИЯ.md` рядом с разбором.
 
-**Вложения.** Самодостаточность набора - три архива в `assets/` (правило: каждый архив описан в SKILL.md
-таблицей «вложение - что внутри - зачем»): `atol-fptr-connect/assets/atol-kkt10-libs.zip` (3,7 МБ: обёртки
-`langs/` для C#/.NET Core/Python/Java/C++/COM + `bin/fptr10.dll` + `bin/fptr10_t.exe`),
-`atol-fptr-json/assets/json-scripts.zip` (59 готовых обработчиков `json_<type>.js` и `myscripts_*.js` из
-`examples/json_scripts`), `atol-fptr-marking/assets/json-scripts-marking.zip` (8 скриптов по КМ).
-Библиотеки на машине: `C:\Program Files (x86)\ATOL\Drivers10\KKT\langs\` и `...\KKTinptr10.dll`.
-`libfptr10.aar` для Android в поставке для ПК отсутствует - берётся из отдельного дистрибутива.
-
-Скиллы: `skills/fiscal-registers/atol/atol-fptr-{connect,receipt,shift,fn,marking,errors,android,json,kkt-settings,device-info,kkt-tables,misc,nonfiscal,appendix}`.
-Рецепт разбора и грабли - в скилле `docs-to-agent-skill` (`references/html-doc-extraction.md`).
-Версионируются в SCM `RafStudio/hermes-rk7-skills` (метка `OURS` на категории `fiscal-registers`).
-
-**Правило набора: перед сборкой - карта покрытия, после - сверка.** Дырка этого захода: собрал «рабочий
-набор под задачу» и не сверил, что закрыты ВСЕ главы разбора, - шесть крупных глав (в т.ч. «Настройки ККТ»
-на 306 КБ) остались без скиллов. Каждый скилл несёт в `metadata.json` поле `source.chapters`, карта
-строится из этих полей и падает, если хоть одна глава не покрыта.
+**Правило набора:** перед сборкой - карта покрытия, после - сверка; каждый скилл несёт `source.chapters`,
+карта падает, если хоть одна глава не покрыта. Три архива в `assets/` (обёртки `langs/`, JSON-скрипты,
+скрипты по КМ), каждый описан таблицей в SKILL.md. Рецепт разбора и грабли (`trafilatura` теряет хвост,
+дубли примеров по языкам) - в скилле `docs-to-agent-skill`. Полный разбор - в `ЖУРНАЛ-АРХИВ.md`.
 
 ## Набор скиллов по скриптам r_keeper 7 (категория `rk7-scripts`, 13 скиллов)
 
@@ -295,6 +273,27 @@
   восстановлены по ссылкам из `ORDERS`, `PAYMENTS`, `CASHINOUT`; это помечено в скилле.
 - **`KIND` в `FINANCETRANSACTDETAILS` и `CASHINOUT` не расшифрован** источником - не выдумывать,
   смотреть фактический справочник на стенде.
+
+## Набор скиллов по таблицам справочников (категория `rk7-sql-ref`)
+
+Раздел «Описание таблиц справочников» - одна страница на **203 таблицы** (239 878 символов) плюс три
+алфавитных дубля. Девять скиллов: `overview`, `menu`, `orders`, `cash`, `staff`, `money`, `loyalty`,
+`reports`, `system` (67 файлов, 645 КБ). Карта покрытия - `КАРТА-ПОКРЫТИЯ.md` в категории, 203/203.
+Метка `OURS`, в gk-base добавлена в `ALLOWED` (6 каталогов), в SCM уходит cron-ом.
+
+**Грабли раздела (проверены по источнику):**
+
+- **`CLASSINFOS` без `SIFR`:** ключ составной - `REFNO` (→ `REFTABLES.SIFR`) + `NUM`. Ссылки вида
+  `ALIASE.CLASSREF → CLASSINFOS.SIFR` в источнике неточны.
+- **`CLASSIFICATORGROUPS.IDENT` не существует:** источник ссылается на него из `DISHGROUPS`, а поля нет -
+  связывать по `SIFR`, расхождение помечено, а не «исправлено».
+- **`CASHGROUPS` - CamelCase** (`Sifr`, `Name`, `OnLine`), в отличие от остальных справочников.
+- **Права роли - BLOB-маски:** `ROLES.RIGHTS`/`OPRIGHTS`/`PRIVILEGES` (32 байта) и `REPORTS` (255);
+  JOIN-ом «роль-право» не читаются.
+- **`REFTABLES` без `GUIDSTRING`:** `MODIFIEDTABLES.TABLEGUID` ссылается на несуществующее поле.
+- **`DISCOUNTS.FLAGS`** расшифрован в источнике битами 1, 2, 4, 5, 7-18 (битов 3 и 6 нет).
+- **Сторож полей:** `verify_ref_fields.py` разбирает SQL с алиасами и сверяет 621 поле с источником -
+  ловит выдуманные имена (`MENUITEMS.PRICE`, `d.MODIFIER`, `FAMILY.LEFTPOS`).
 
 ## Тесты (регресс)
 
