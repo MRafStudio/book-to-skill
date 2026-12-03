@@ -249,13 +249,16 @@ SKILL.md + 4 главы, `assets/` (схемы + zip) и `scripts/` (перес�
   скиллы живут в профиле Hermes.
 - **`description` длиннее 60 символов** валидатор Hermes выдаёт `WARN description` - держи короче.
 
-## Набор скиллов по накопительным таблицам SQL (категория `rk7-sql-accum`)
+## Набор скиллов по накопительным таблицам SQL (категория `rk7-sql-append`)
 
 Раздел «Таблицы накопительных данных в SQL» разобран целиком: **87 страниц** (80 таблиц + 7 вложенных
 каркасов), `sql-tables-map.json` и `sql-tables-fetch.json` в корне проекта, карта - `КАРТА-ПОКРЫТИЯ.md`
 в категории. Девять скиллов: `rk7-sql-overview`, `rk7-sql-orders`, `rk7-sql-money`, `rk7-sql-finance`,
 `rk7-sql-staff`, `rk7-sql-cash`, `rk7-sql-marking`, `rk7-sql-pds`, `rk7-sql-service`.
-Метка `OURS` на категории; в gk-base добавлена в `ALLOWED`, в SCM уходит cron-ом.
+Категория названа `append` - таблицы, в которые данные только дописываются (append-only);
+прежнее имя `rk7-sql-accum` отменено решением владельца 03.12.2026. Метка `OURS`; в gk-base
+добавлена в `ALLOWED`, в SCM (`http://10.10.3.251:8080/scm/repo/RafStudio/hermes-rk7-skills.git`)
+уходит cron-ом.
 
 **Грабли этого раздела (проверены по источнику):**
 
